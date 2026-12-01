@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Activity{% endblock %}
+{% block content %}
+<h1>Registered-user activity</h1>
+<p class="small">Only logged-in users are recorded. We store the user, the action and the product number. We do not store IP addresses, browser details or search words. Records are deleted after {{ days }} days.</p>
+<h2>Summary</h2>
+<table>
+  <tr><th>Action</th><th>Count</th></tr>
+  {% for s in summary %}<tr><td>{{ s['action'] }}</td><td>{{ s['total'] }}</td></tr>
+  {% else %}<tr><td colspan="2">Nothing recorded yet.</td></tr>{% endfor %}
+</table>
+<h2>Latest events</h2>
+<table>
+  <tr><th>When</th><th>User</th><th>Action</th><th>Detail</th></tr>
+  {% for r in rows %}<tr><td>{{ r['created_at'] }}</td><td>{{ r['username'] }}</td><td>{{ r['action'] }}</td><td>{{ r['detail'] }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

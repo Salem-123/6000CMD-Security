@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit product' if p else 'New product' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Edit product' if p else 'List a new product' }}</h1>
+<form method="post" enctype="multipart/form-data" class="narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Name <input type="text" name="name" maxlength="80" required value="{{ p['name'] if p else '' }}"></label>
+  <label>Description <textarea name="description" rows="5" maxlength="1000" required>{{ p['description'] if p else '' }}</textarea></label>
+  <label>Price in pounds (e.g. 12.99)
+    <input type="text" name="price" required value="{{ '%.2f' % (p['price_pence'] / 100) if p else '' }}"></label>
+  <label>Image (PNG, JPG or GIF, up to 1 MB)
+    <input type="file" name="image" accept="image/png,image/jpeg,image/gif"></label>
+  {% if p and p['image'] %}<p class="small">A picture is already saved. Choose a file only to replace it.</p>{% endif %}
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

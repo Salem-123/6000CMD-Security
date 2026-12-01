@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+<form method="get" action="{{ url_for('index') }}" class="search">
+  <input type="text" name="q" value="{{ q }}" maxlength="100" placeholder="Search products">
+  <button type="submit">Search</button>
+</form>
+{% if not products %}<p>No products found.</p>{% endif %}
+<div class="grid">
+{% for p in products %}
+  <div class="card">
+    {% if p['image'] %}<img src="{{ url_for('uploaded_file', file_name=p['image']) }}" alt="{{ p['name'] }}">
+    {% else %}<div class="noimg">No image</div>{% endif %}
+    <h3><a href="{{ url_for('product', product_id=p['id']) }}">{{ p['name'] }}</a></h3>
+    <p class="price">{{ p['price_pence'] | pounds }}</p>
+    <p class="small">Sold by {{ p['seller'] }}</p>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

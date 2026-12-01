@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Seller area{% endblock %}
+{% block content %}
+<h1>Seller area</h1>
+<p><a class="button" href="{{ url_for('product_new') }}">List a new product</a></p>
+<h2>My products</h2>
+<table>
+  <tr><th>Name</th><th>Price</th><th>Status</th><th></th></tr>
+  {% for p in products %}
+  <tr><td>{{ p['name'] }}</td><td>{{ p['price_pence'] | pounds }}</td>
+      <td>{{ 'Listed' if p['active'] else 'Hidden' }}</td>
+      <td><a href="{{ url_for('product_edit', product_id=p['id']) }}">Edit</a>
+        <form method="post" action="{{ url_for('product_toggle', product_id=p['id']) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="link">{{ 'Hide' if p['active'] else 'Show' }}</button>
+        </form></td></tr>
+  {% else %}
+  <tr><td colspan="4">You have no products yet.</td></tr>
+  {% endfor %}
+</table>
+<h2>Transactions for my products</h2>
+<table>
+  <tr><th>Order</th><th>Product</th><th>Buyer</th><th>Qty</th><th>Total</th><th>Date</th></tr>
+  {% for s in sales %}
+  <tr><td>{{ s['id'] }}</td><td>{{ s['name'] }}</td><td>{{ s['buyer'] }}</td><td>{{ s['quantity'] }}</td>
+      <td>{{ s['total_pence'] | pounds }}</td><td>{{ s['created_at'] }}</td></tr>
+  {% else %}
+  <tr><td colspan="6">No sales yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

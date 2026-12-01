@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h1>All user accounts</h1>
+<table>
+  <tr><th>ID</th><th>Username</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+  {% for u in users %}
+  <tr><td>{{ u['id'] }}</td><td>{{ u['username'] }}</td><td>{{ u['role'] }}</td>
+      <td>{{ 'Active' if u['active'] else 'Disabled' }}</td><td>{{ u['created_at'] }}</td>
+      <td>
+        {% if u['id'] != g.user['id'] %}
+        <form method="post" action="{{ url_for('admin_set_role', user_id=u['id']) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select name="role">
+            {% for r in ['user','seller','admin'] %}<option value="{{ r }}" {{ 'selected' if r == u['role'] }}>{{ r }}</option>{% endfor %}
+          </select>
+          <button type="submit">Set role</button>
+        </form>
+        <form method="post" action="{{ url_for('admin_set_active', user_id=u['id']) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit">{{ 'Disable' if u['active'] else 'Enable' }}</button>
+        </form>
+        {% else %}(you){% endif %}
+      </td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

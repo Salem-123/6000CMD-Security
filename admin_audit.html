@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<h1>Administrator audit log</h1>
+<table>
+  <tr><th>When</th><th>Admin</th><th>Action</th><th>Detail</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r['created_at'] }}</td><td>{{ r['username'] }}</td><td>{{ r['action'] }}</td><td>{{ r['detail'] }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">No administrator actions recorded yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

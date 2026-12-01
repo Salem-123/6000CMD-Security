@@ -1,0 +1,29 @@
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f4f4f4; color: #222; }
+header { background: #232f3e; color: #fff; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+header a { color: #fff; text-decoration: none; margin-right: 12px; }
+header .brand { font-size: 1.3em; font-weight: bold; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.who { margin: 0 12px; color: #ffd27f; }
+main { max-width: 1000px; margin: 20px auto; padding: 0 16px; }
+footer { text-align: center; color: #666; font-size: 0.85em; padding: 20px; }
+.flash { background: #fff3cd; border: 1px solid #e0c36a; padding: 10px; margin-bottom: 10px; border-radius: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.card { background: #fff; padding: 12px; border-radius: 6px; border: 1px solid #ddd; }
+.card img, .detail img { max-width: 100%; max-height: 180px; display: block; }
+.detail { display: flex; flex-wrap: wrap; gap: 24px; }
+.detail img, .detail .noimg { width: 280px; max-height: 280px; object-fit: contain; }
+.noimg { background: #e6e6e6; color: #777; height: 120px; display: flex; align-items: center; justify-content: center; }
+.price { font-weight: bold; color: #b12704; font-size: 1.1em; }
+.small { font-size: 0.85em; color: #666; }
+.review { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 20px; }
+th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+th { background: #eee; }
+label { display: block; margin: 10px 0 4px; }
+input[type=text], input[type=password], input[type=number], textarea, select { padding: 6px; width: 100%; max-width: 420px; box-sizing: border-box; }
+.search input { width: 260px; }
+.narrow { max-width: 460px; }
+button, .button { background: #f0c14b; border: 1px solid #a88734; padding: 6px 12px; border-radius: 4px; cursor: pointer; color: #111; text-decoration: none; display: inline-block; }
+button.link { background: none; border: none; color: #0645ad; text-decoration: underline; padding: 0; }
+header button.link { color: #fff; }
+form.inline { display: inline; }

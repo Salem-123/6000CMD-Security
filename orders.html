@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+{% if g.user['role'] == 'user' %}
+<form method="post" action="{{ url_for('become_seller') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Upgrade my account to a seller account</button>
+</form>
+{% endif %}
+<table>
+  <tr><th>Order</th><th>Product</th><th>Qty</th><th>Total</th><th>Date</th></tr>
+  {% for o in orders %}
+  <tr><td>{{ o['id'] }}</td><td><a href="{{ url_for('product', product_id=o['product_id']) }}">{{ o['name'] }}</a></td>
+      <td>{{ o['quantity'] }}</td><td>{{ o['total_pence'] | pounds }}</td><td>{{ o['created_at'] }}</td></tr>
+  {% else %}
+  <tr><td colspan="5">You have not bought anything yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

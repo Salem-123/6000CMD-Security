@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}All products{% endblock %}
+{% block content %}
+<h1>All products</h1>
+<p><a class="button" href="{{ url_for('product_new') }}">Create a product</a></p>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Seller</th><th>Price</th><th>Status</th><th></th></tr>
+  {% for p in products %}
+  <tr><td>{{ p['id'] }}</td><td>{{ p['name'] }}</td><td>{{ p['seller'] }}</td><td>{{ p['price_pence'] | pounds }}</td>
+      <td>{{ 'Listed' if p['active'] else 'Hidden' }}</td>
+      <td><a href="{{ url_for('product_edit', product_id=p['id']) }}">Edit</a>
+        <form method="post" action="{{ url_for('product_toggle', product_id=p['id']) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="link">{{ 'Hide' if p['active'] else 'Show' }}</button>
+        </form></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
